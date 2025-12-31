@@ -4,120 +4,30 @@
   <meta charset="UTF-8">
   <title>Happy New Year Jaanuu</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --bg-color: #ffc0cb; /* Initial Light Pink */
-      --accent-pink: #ff4081;
-    }
-
-    body {
-      margin: 0;
-      height: 100vh;
-      font-family: 'Quicksand', sans-serif;
-      background-color: var(--bg-color);
-      transition: background-color 1s ease; /* Smooth color transition */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 2;
-      position: relative;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(12px);
-      padding: 30px;
-      border-radius: 30px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-      max-width: 85%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    h1 { 
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.5rem;
-      color: #d81b60; 
-      margin-bottom: 10px; 
-    }
-
-    #countdown {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #ad1457;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
-    }
-
-    img {
-      width: 260px;
-      max-width: 100%;
-      border-radius: 20px;
-      display: none;
-      margin: 20px 0;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-      border: 5px solid white;
-    }
-
-    button {
-      margin-top: 20px;
-      padding: 14px 35px;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 50px;
-      background: var(--accent-pink);
-      color: white;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
-      transition: all 0.3s ease;
-      font-family: 'Quicksand', sans-serif;
-    }
-
-    button:hover { transform: scale(1.1); background: #f06292; }
-
-    #finalPage { display: none; }
-
-    #typewriterText {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      color: #333;
-      font-weight: 500;
-      margin-bottom: 15px;
-      min-height: 120px;
-    }
-
+    :root { --bg-color: #ffc0cb; --accent-pink: #ff4081; }
+    body { margin: 0; height: 100vh; font-family: 'Quicksand', sans-serif; background-color: var(--bg-color); transition: background-color 1s ease; display: flex; justify-content: center; align-items: center; text-align: center; overflow: hidden; touch-action: manipulation; }
+    .container { display: flex; flex-direction: column; align-items: center; z-index: 2; position: relative; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(12px); padding: 30px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); max-width: 85%; border: 1px solid rgba(255, 255, 255, 0.3); animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #d81b60; margin-bottom: 10px; }
+    #countdown { font-size: 1.4rem; font-weight: 600; color: #ad1457; margin-bottom: 20px; }
+    img { width: 260px; max-width: 100%; border-radius: 20px; display: none; margin: 20px 0; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 5px solid white; }
+    button { margin-top: 15px; padding: 12px 30px; font-size: 1rem; font-weight: 600; border: none; border-radius: 50px; background: var(--accent-pink); color: white; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3); transition: all 0.3s ease; }
+    button:active { transform: scale(0.9); }
+    #finalPage, #resolutionSection, #surpriseBtn, #kissSection { display: none; }
+    #typewriterText { font-size: 1.1rem; line-height: 1.6; color: #333; margin-bottom: 15px; min-height: 100px; }
+    input { padding: 12px; border-radius: 12px; border: 1px solid #ddd; width: 85%; margin: 10px 0; font-family: 'Quicksand', sans-serif; outline: none; }
     canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 1; }
-
-    .heart {
-      position: fixed;
-      font-size: 2.2rem;
-      pointer-events: none;
-      z-index: 10;
-      animation: flyUp 1.2s ease-out forwards;
-    }
-
-    @keyframes flyUp {
-      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-250px) scale(1.8) rotate(45deg); opacity: 0; }
-    }
+    .burst-emoji { position: fixed; pointer-events: none; z-index: 100; font-size: 2rem; }
   </style>
 </head>
-
 <body>
+
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/nns9a3.mp3" type="audio/mpeg">
+  </audio>
 
   <canvas id="fireworks"></canvas>
 
@@ -125,132 +35,137 @@
     <h1>🎉 Happy New Year 🎉</h1>
     <div id="countdown">Loading...</div>
     <img id="revealImg">
-    <button id="nextBtn" onclick="nextStep(event)">Next 🎁</button>
+    <button onclick="nextStep(event)">Next 🎁</button>
   </div>
 
   <div class="container" id="finalPage">
     <h1>✨ 2026 ✨</h1>
     <div id="typewriterText"></div>
-    <h2 id="finalEmoji" style="font-family: 'Dancing Script', cursive; color:#d81b60; opacity: 0; transition: opacity 1.5s; font-size: 2rem;">lysm tindasur🧿🫶🫀💗</h2>
+    
+    <div id="resolutionSection">
+      <p style="font-weight:600; color: #ad1457;">What is your 2026 Goal, Jaan?</p>
+      <input type="text" id="resInput" placeholder="Enter resolution...">
+      <br>
+      <button onclick="lockResolution(event)">Lock It 🔒</button>
+    </div>
+
+    <div id="kissSection" style="margin-top:15px;">
+      <p style="font-weight:600;">Now, give me a kiss! 😘</p>
+      <button onclick="giveKiss(event)" style="background:#e91e63; font-size:1.5rem;">💋</button>
+    </div>
+
+    <button id="surpriseBtn" onclick="openSurprise()">Open Surprise 🎵</button>
+    <h2 id="finalEmoji" style="font-family: 'Dancing Script', cursive; color:#d81b60; opacity: 0; transition: 2s; font-size: 1.8rem; margin-top: 15px;">lysm tindasur🧿🫶🫀💗</h2>
   </div>
 
 <script>
     let step = 0;
-    const message = "heyyoo jaanuu its a neww yearr soo i just wanna say that no matter how much chaos we might have faced in the last year this year will be full of happiness and peace for us and no problems will occur and we our bond also get stronger with every passing day in this gonna be great year and i also wish for us to get better in our academics";
+    const surpriseLink = "http://googleusercontent.com/spotify.com/4"; 
 
-    // Colors per step: [Start, Step 1, Step 2, Final]
+    const message = "heyyoo jaanuu its a neww yearr soo i just wanna say that no matter how much chaos we might have faced in the last year this year will be full of happiness and peace for us and no problems will occur and we our bond also get stronger with every passing day in this gonna be great year and i also wish for us to get better in our academics";
     const stageColors = ['#ffc0cb', '#f8bbd0', '#e1bee7', '#fce4ec'];
 
     const canvas = document.getElementById("fireworks");
     const ctx = canvas.getContext("2d");
     let particles = [];
-
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     window.addEventListener('resize', resize);
     resize();
 
-    // Countdown Logic
-    const newYear = new Date("January 1, 2026 00:00:00").getTime();
-    setInterval(() => {
-        const now = Date.now();
-        const distance = newYear - now;
-        const countdownEl = document.getElementById("countdown");
-        if (distance <= 0) {
-            countdownEl.innerHTML = "🎉 HAPPY NEW YEAR! 🎉";
-            return;
-        }
-        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const h = Math.floor((distance / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((distance / (1000 * 60)) % 60);
-        const s = Math.floor((distance / 1000) % 60);
-        countdownEl.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
-    }, 1000);
-
-    // Typewriter
-    function typeWriter(text, i, fnCallback) {
-      if (i < text.length) {
-        document.getElementById("typewriterText").innerHTML = text.substring(0, i+1) + '<span style="color:#ff4081">|</span>';
-        setTimeout(() => typeWriter(text, i + 1, fnCallback), 45);
-      } else if (typeof fnCallback == 'function') {
-        document.getElementById("typewriterText").innerHTML = text;
-        fnCallback();
+    function createBurst(x, y, emojiArray) {
+      for (let i = 0; i < 15; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-emoji';
+        el.innerHTML = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+        document.body.appendChild(el);
+        const angle = (Math.PI * 2 / 15) * i;
+        const velocity = 5 + Math.random() * 10;
+        el.style.left = x + 'px'; el.style.top = y + 'px';
+        el.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${Math.cos(angle)*velocity*20}px, ${Math.sin(angle)*velocity*20}px) scale(0)`, opacity: 0 }
+        ], { duration: 1000, easing: 'ease-out', fill: 'forwards' }).onfinish = () => el.remove();
       }
     }
 
-    // Firework & Heart Effects
     function createFirework(x, y) {
-        for (let i = 0; i < 40; i++) {
-            particles.push({
-                x, y,
-                angle: Math.random() * 2 * Math.PI,
-                speed: Math.random() * 5 + 1,
-                life: 50,
-                color: `hsl(${Math.random()*360}, 100%, 70%)`,
-                radius: Math.random() * 2 + 1
-            });
-        }
-    }
-
-    function createHeartBurst(e) {
-      const hearts = ['❤️', '💖', '💗', '💓', '✨', '🫀'];
-      const x = e.clientX || window.innerWidth/2;
-      const y = e.clientY || window.innerHeight/2;
-      for (let i = 0; i < 10; i++) {
-        const heart = document.createElement('div');
-        heart.className = 'heart';
-        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-        heart.style.left = (x - 20 + (Math.random() * 50 - 25)) + 'px';
-        heart.style.top = (y - 20) + 'px';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 1200);
+      for (let i = 0; i < 30; i++) {
+        particles.push({ x, y, angle: Math.random()*2*Math.PI, speed: Math.random()*4+1, life: 40, color: `hsl(${Math.random()*360}, 100%, 75%)`, radius: Math.random()*2+1 });
       }
     }
 
     function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((p, i) => {
-            p.x += Math.cos(p.angle) * p.speed;
-            p.y += Math.sin(p.angle) * p.speed;
-            p.life--;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
-            ctx.fillStyle = p.color; ctx.globalAlpha = p.life / 50; ctx.fill();
-            if (p.life <= 0) particles.splice(i, 1);
-        });
-        requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += Math.cos(p.angle)*p.speed; p.y += Math.sin(p.angle)*p.speed; p.life--;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+        ctx.fillStyle = p.color; ctx.globalAlpha = p.life/40; ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(animate);
     }
     animate();
 
+    function typeWriter(text, i, cb) {
+      if (i < text.length) {
+        document.getElementById("typewriterText").innerHTML = text.substring(0, i+1) + '<span style="color:#ff4081">|</span>';
+        setTimeout(() => typeWriter(text, i + 1, cb), 40);
+      } else {
+        document.getElementById("typewriterText").innerHTML = text;
+        if(cb) cb();
+      }
+    }
+
     window.nextStep = function (e) {
-        step++;
-        const img = document.getElementById("revealImg");
-        
-        // Update background color based on step
-        document.body.style.backgroundColor = stageColors[step] || stageColors[stageColors.length-1];
+      const music = document.getElementById("bgMusic");
+      if(step === 0) music.play().catch(e => console.log("Music waiting..."));
 
-        if (step === 1) {
-            img.src = "https://uploads.onecompiler.io/43ym2b2vr/442rvxaaz/63050.jpg";
-            img.style.display = "block";
-        } 
-        else if (step === 2) {
-            img.src = "https://uploads.onecompiler.io/43ym2b2vr/4496udqk8/97343.jpg";
-            img.style.display = "block";
-        } 
-        else if (step === 3) {
-            document.getElementById("mainPage").style.display = "none";
-            document.getElementById("finalPage").style.display = "flex";
-            setTimeout(() => {
-                typeWriter(message, 0, () => {
-                    document.getElementById("finalEmoji").style.opacity = "1";
-                    setInterval(() => {
-                        createFirework(Math.random()*canvas.width, Math.random()*canvas.height/2);
-                    }, 1000);
-                });
-            }, 500);
-        }
-        createFirework(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2);
-        createHeartBurst(e);
+      step++;
+      const img = document.getElementById("revealImg");
+      document.body.style.backgroundColor = stageColors[step] || stageColors[0];
+      
+      if (step === 1) { img.src = "https://files.catbox.moe/ju0grk.jpg"; img.style.display = "block"; } 
+      else if (step === 2) { img.src = "https://files.catbox.moe/yl30or.jpg"; } 
+      else if (step === 3) {
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("finalPage").style.display = "flex";
+        setTimeout(() => { typeWriter(message, 0, () => { 
+          document.getElementById("resolutionSection").style.display = "block"; 
+        });}, 500);
+      }
+      createBurst(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2, ['❤️', '💖', '✨']);
     };
-</script>
 
+    window.lockResolution = function(e) {
+      const val = document.getElementById("resInput").value;
+      if(val.trim() === "") return alert("Enter a goal first!");
+      document.getElementById("resolutionSection").innerHTML = `<p><b>Goal:</b> ${val} ✅</p>`;
+      document.getElementById("kissSection").style.display = "block";
+      createBurst(e.clientX, e.clientY, ['❤️', '✨']);
+    }
+
+    window.giveKiss = function(e) {
+      if (window.navigator.vibrate) window.navigator.vibrate([100, 50, 100]);
+      createBurst(e.clientX, e.clientY, ['💋', '😘', '👄', '❤️']);
+      document.getElementById("surpriseBtn").style.display = "inline-block";
+      document.getElementById("finalEmoji").style.opacity = "1";
+    }
+
+    window.openSurprise = function() { window.open(surpriseLink, "_blank"); }
+
+    const target = new Date("January 1, 2026 00:00:00").getTime();
+    setInterval(() => {
+      const diff = target - Date.now();
+      const el = document.getElementById("countdown");
+      if (diff <= 0) { el.innerHTML = "🎉 HAPPY NEW YEAR! 🎉"; return; }
+      const d = Math.floor(diff/86400000);
+      const h = Math.floor((diff/3600000)%24);
+      const m = Math.floor((diff/60000)%60);
+      const s = Math.floor((diff/1000)%60);
+      el.innerHTML = `${d}h ${h}h ${m}m ${s}s`;
+    }, 1000);
+</script>
 </body>
 </html>
+
+
